@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewelry — La Symphonie des Pierres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=EB+Garamond:wght@400;500&family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1b1b; --grey:#e3e3e1; --red:#a3122e;
+  --sans:'Jost',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+  --body:'EB Garamond',Georgia,serif; --logo:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans)}
+button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.caps{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.logo{font-family:var(--logo);font-style:italic;font-weight:500;letter-spacing:-.01em;line-height:1;text-transform:none}
+
+/* ---------- full site header (loader + menu) ---------- */
+.site-head{position:fixed;inset:0 0 auto 0;z-index:60;background:#fcfcfb;transform:translateY(-100%);transition:transform .6s var(--ease)}
+.site-head.show{transform:none}
+.sh-top{display:flex;align-items:center;justify-content:space-between;padding:22px 66px 0}
+.sh-top .left,.sh-top .right{display:flex;gap:28px;align-items:center;flex:1}
+.sh-top .right{justify-content:flex-end;gap:22px}
+.sh-top .logo{font-size:46px}
+.sh-top svg{width:18px;height:18px;stroke:#222;fill:none;stroke-width:1.4}
+.sh-nav{display:flex;justify-content:center;align-items:center;gap:0;padding:18px 0 16px}
+.sh-nav>button{padding:4px 9px;position:relative}
+.sh-nav>button::after,.sub button::after{content:"";position:absolute;left:9px;right:9px;bottom:-4px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .35s var(--ease)}
+.sh-nav>button.on::after,.sub button.on::after{transform:none}
+.sh-nav .sep{width:1px;height:20px;background:#222;margin:0 12px}
+.mega{overflow:hidden;max-height:0;transition:max-height .6s var(--ease)}
+.mega.open{max-height:520px}
+.sub{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;padding:6px 0 0;border-bottom:1px solid #e4e4e4;margin:0 12%}
+.sub button{position:relative;padding:6px 3px 8px;color:#444}
+.sub button::after{left:0;right:0;bottom:-1px}
+.tiles{display:flex;justify-content:center;gap:26px;padding:34px 0 14px;min-height:190px;align-items:flex-start;position:relative}
+.tile{width:110px;text-align:center;opacity:0;transform:translateY(8px);animation:tileIn .5s var(--ease) forwards}
+.tile .ph{width:110px;height:110px;overflow:hidden;background:#f2f2f0;margin-bottom:14px}
+.tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tile:hover .ph img{transform:scale(1.08)}
+.tile span{display:block;line-height:1.5}
+@keyframes tileIn{to{opacity:1;transform:none}}
+.tiles .arrow{position:absolute;right:18%;top:84px;font-size:22px;font-family:var(--sans)}
+.viewall{display:block;text-align:center;font-family:var(--body);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding-bottom:22px}
+.inspired{border-top:1px solid #e4e4e4;margin:0 20%;padding:26px 0 30px;text-align:center}
+.inspired h4{font-size:13px;margin-bottom:16px}
+.inspired div{display:flex;justify-content:center;gap:48px}
+.inspired a{max-width:130px}
+
+/* ---------- compact header ---------- */
+.mini{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:26px 26px;pointer-events:none;transition:color .5s}
+.mini>*{pointer-events:auto}
+.mini .menu-btn{display:flex;gap:9px;align-items:center}
+.mini .menu-btn i{width:14px;height:1px;background:currentColor;box-shadow:0 -4px 0 currentColor}
+.mini .logo{font-size:30px;position:absolute;left:50%;top:22px;transform:translateX(-50%)}
+.mini .close{width:34px;height:34px;background:#fff;color:#111;display:grid;place-items:center;font-size:18px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mini.story .close{opacity:1;pointer-events:auto}
+.mini.light{color:#fff}
+.sound{position:fixed;right:26px;bottom:26px;z-index:50;transition:color .5s,opacity .3s}
+.sound.off{opacity:.55;text-decoration:line-through}
+.sound.light{color:#fff}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:40;background:#fff;display:grid;place-items:center;transition:opacity .9s}
+#loader .count{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:11px;letter-spacing:.05em;transition:background .6s}
+#loader .hint{position:absolute;bottom:58px;left:0;right:0;text-align:center}
+#loader .hint svg{display:block;margin:12px auto 0;width:16px;stroke:#222;fill:none}
+#loader.done{opacity:0;pointer-events:none}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;background:#efefed;overflow:hidden}
+.cover{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%)}
+.chap{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease),transform 2.4s var(--ease);transform:scale(1.06)}
+.chap{pointer-events:none}
+.chap.on{opacity:1;transform:none;pointer-events:auto}
+.chap>img{width:100%;height:100%;object-fit:cover}
+.gem{position:absolute;width:9%;height:16%;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer}
+.gem::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;filter:blur(18px);mix-blend-mode:multiply;transition:opacity .6s}
+.gem:hover::before{opacity:.65}
+.presents{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);text-align:center;transition:opacity 1s,filter 1s}
+.presents .logo{font-size:64px}
+.presents .caps{margin-top:8px;display:block;font-size:10px}
+.title{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;pointer-events:none}
+.title .t{font-family:var(--serif);color:#151515;line-height:.92;font-size:clamp(48px,6.6vw,104px);letter-spacing:-.005em}
+.title .t em{font-style:italic;font-size:.62em;margin-right:.08em}
+.title .l1{display:block;transform:translateX(-14%)}
+.title .l2{display:block;transform:translateX(10%)}
+.title .ch{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin-top:8px;display:block}
+.blurin{opacity:0;filter:blur(18px);transition:opacity 1.6s var(--ease),filter 1.6s var(--ease)}
+.blurin.on{opacity:1;filter:none}
+.discover{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(9vh + 2.05 * clamp(48px,6.6vw,104px));opacity:0;transition:opacity .4s;white-space:nowrap}
+.discover.on{opacity:1}
+.pager{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.pager button{width:22px;height:22px;border-radius:50%;border:1px solid #333;font-family:var(--serif);font-size:12px;line-height:1;opacity:.35;transition:opacity .3s}
+.pager button.on{opacity:1}
+
+/* ---------- story ---------- */
+#story{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;z-index:30;background:var(--grey);opacity:0;pointer-events:none;transition:opacity .9s;scrollbar-width:thin}
+#story.open{opacity:1;pointer-events:auto}
+.hero{height:210vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .ghost{position:absolute;left:50%;top:9vh;height:52vh;width:auto;max-width:70vw;object-fit:contain;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.10));pointer-events:none;image-rendering:-webkit-optimize-contrast}
+.hero .name{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#fff;transition:color .2s}
+.hero .name h2{font-family:var(--sans);font-weight:400;font-size:clamp(28px,2.6vw,40px);letter-spacing:.14em}
+.hero .name .caps{display:block;margin:14px 0 18px}
+.hero .name .down{width:36px;height:36px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:14px}
+.blurwrap{filter:blur(30px);opacity:0;transform:scale(1.15);transition:all 2s var(--ease)}
+.blurwrap.on{filter:none;opacity:1;transform:none}
+
+.sec{position:relative;padding:18vh 8vw}
+.sec.grey{background:var(--grey)}
+.bokeh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));animation:drift 18s ease-in-out infinite alternate}
+.colored .bokeh{opacity:.28}
+@keyframes drift{to{transform:translate(40px,-60px)}}
+.big{font-family:var(--serif);font-size:clamp(34px,3.6vw,58px);line-height:1.12;letter-spacing:-.005em;max-width:15em;position:relative}
+.big.c{margin:0 auto;text-align:center;max-width:12em}
+.big.r{margin-left:auto;max-width:11em}
+.reveal .w{display:inline-block;transition:opacity .5s,filter .5s;opacity:.12;filter:blur(9px)}
+.reveal .w.v{opacity:1;filter:none}
+.small{font-family:var(--body);font-size:15px;line-height:1.35;max-width:22em}
+.colored{color:#fff}
+.colored::before{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;background:linear-gradient(to bottom,transparent,var(--bgc))}
+.colored::after{content:"";position:absolute;left:0;right:0;bottom:-140px;height:140px;background:linear-gradient(to top,transparent,var(--bgc));z-index:1}
+.collage{position:relative;height:190vh}
+.collage figure{position:absolute;overflow:hidden;will-change:transform}
+.collage figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.collage figure.v img{transform:scale(1)}
+.collage .small,.collage .big{position:absolute}
+.full{height:100vh;overflow:hidden;position:relative}
+.full img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.product{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;min-height:100vh}
+.product figure{overflow:hidden;aspect-ratio:4/5;max-height:80vh}
+.product figure img{width:100%;height:100%;object-fit:cover}
+.end{position:relative;height:100vh;padding:0;overflow:hidden;background:#efefed}
+.end .cover{opacity:0;transform:translate(-50%,-50%) scale(1.06);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease)}
+.end .cover.v{opacity:1;transform:translate(-50%,-50%)}
+.end .cover>img{width:100%;height:100%;object-fit:cover}
+.fade{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.fade.v{opacity:1;transform:none}
+@media (max-width:900px){
+  .sh-top{padding:16px 18px 0}.sh-top .left{display:none}.sh-nav{flex-wrap:wrap;gap:6px}.sub{margin:0 4%}
+  .product{grid-template-columns:1fr}.collage{height:auto;display:grid;gap:8vh}
+  .collage figure,.collage .small,.collage .big{position:relative!important;inset:auto!important;width:100%!important;height:auto!important}
+  .collage figure{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+
+<!-- full header: shown on load and from MENU -->
+<header class="site-head" id="siteHead">
+  <div class="sh-top caps">
+    <div class="left"><span>France</span><span>English ⌄</span><span>Contact us</span><span>Services</span></div>
+    <a class="logo" href="#" id="homeLogo">Jewelry</a>
+    <div class="right">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 21s-6-6.5-6-11a6 6 0 0112 0c0 4.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+    </div>
+  </div>
+  <nav class="sh-nav caps" id="nav"></nav>
+  <div class="mega" id="mega">
+    <div class="sub caps" id="sub"></div>
+    <div class="tiles caps" id="tiles"></div>
+    <a class="viewall" href="#" id="viewall">View all</a>
+    <div class="inspired caps"><h4>Be inspired</h4><div><a href="#">Icons</a><a href="#">Personalise your creation</a><a href="#">Latest creations</a><a href="#">Wishlist for him</a></div></div>
+  </div>
+</header>
+
+<div class="mini caps" id="mini">
+  <button class="menu-btn" id="menuBtn"><i></i>Menu</button>
+  <a class="logo" href="#" id="miniLogo" style="opacity:0">Jewelry</a>
+  <button class="close" id="closeBtn" aria-label="Close">✕</button>
+</div>
+<button class="sound caps off" id="soundBtn">Sound</button>
+
+<div id="loader">
+  <div class="count" id="count">0</div>
+  <div class="hint caps">Click anywhere to enable sound
+    <svg viewBox="0 0 24 24" stroke-width="1.4"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>
+  </div>
+</div>
+
+<main id="intro">
+  <div class="cover">
+    <div class="chap" data-ch="1">
+      <img src="img/gems5.jpg" alt="Five precious stones on white silk">
+      <button class="gem" style="left:18.5%;top:31%;--c:#1d3fb0" data-story="astralis" aria-label="Sapphire"></button>
+      <button class="gem" style="left:36.5%;top:32%;--c:#d0115a" data-story="rosalba" aria-label="Ruby"></button>
+      <button class="gem" style="left:52%;top:31%;--c:#0c8a4a" data-story="selva" aria-label="Emerald"></button>
+      <button class="gem" style="left:70%;top:31%;--c:#e5b300" data-story="solara" aria-label="Topaz"></button>
+    </div>
+    <div class="chap" data-ch="2">
+      <img src="img/gems3.jpg" alt="Three cabochon stones on white silk">
+      <button class="gem" style="left:30.5%;top:45%;--c:#1d3fb0" data-story="astralis" aria-label="Sapphire"></button>
+      <button class="gem" style="left:49.5%;top:45%;--c:#0c8a4a" data-story="verdana" aria-label="Emerald"></button>
+      <button class="gem" style="left:68.5%;top:45%;--c:#c0145e" data-story="rosalba" aria-label="Rubellite"></button>
+    </div>
+  </div>
+  <div class="presents" id="presents"><div class="logo">Jewelry</div><span class="caps">Presents</span></div>
+  <div class="title blurin" id="title">
+    <div class="t"><span class="l1"><em>La</em>SYMPHONIE</span><span class="l2"><em>des</em>PIERRES</span></div>
+    <span class="ch" id="chapLabel">CHAPTER I</span>
+  </div>
+  <div class="discover caps" id="discover"></div>
+  <div class="pager" id="pager"><button class="on" data-go="1">I</button><button data-go="2">II</button></div>
+</main>
+
+<section id="story"></section>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const vh=()=>innerHeight;
+
+/* ---------------- data ---------------- */
+const STORIES={
+  astralis:{name:'ASTRALIS',bg:'#121a52',hero:'img/sapphire-hero.jpg',cut:'img/cut-sapphire.webp?v=5',box:[0.13997, 0.00116, 0.7168, 0.90741],
+    intro:'The house honours the centre stone through this spectacular necklace of light.',
+    stat:'A 41-carat Ceylon sapphire for this graphic necklace.',
+    detail:'img/sapphire-detail.jpg',
+    collage:[['img/sapphire-craft.jpg','In this graphic composition, each diamond is set to catch the light.'],['img/sapphire-hand.jpg','Masters in the art of combining openwork with diamonds of all shapes and sizes, the jewellers have created a rhythm, a wave-like motion that spreads throughout the entire piece.']],
+    quote:'Every line radiates from the sapphire, like light breaking across water.',
+    product:'img/sapphire-detail.jpg',caption:'Baguette, kite and brilliant-cut diamonds fan out from the sugarloaf sapphire, lending the necklace lightness and suppleness.'},
+  selva:{name:'SELVA',bg:'#3d7349',hero:'img/emerald-hero.jpg',cut:'img/cut-emerald.webp?v=5',box:[0.29883, 0.00116, 0.40299, 0.94329],
+    intro:'When movement emerges from the most precious materials.',
+    stat:'A 48-carat Zambian emerald crowns this sinuous creation.',
+    detail:'img/emerald-hero.jpg',
+    collage:[['img/emerald-craft.jpg','Each carved emerald drop is fitted by hand, one setting at a time.'],['img/topaz-craft-wax.jpg','The volumes are first sculpted in wax, so that every curve can be studied before the metal is shaped.']],
+    quote:'An ingenious and flexible design in which the reverse side is just as beautiful as the front.',
+    product:'img/emerald-product.jpg',caption:'The strands are finished with ribbed emerald beads and yellow diamonds, lending contrast to the overall design.'},
+  verdana:{name:'VERDANA',bg:'#3d7349',hero:'img/lace-hero.jpg?v=5',cut:'img/cut-tray.webp?v=5',box:[0.23958, 0.07986, 0.52018, 0.86921],
+    intro:'A celebration of opulence, one of the defining hallmarks of High Jewelry.',
+    stat:'Emeralds, turquoise and rubies: three distinctive gemstones create a singular design.',
+    detail:'img/emerald-tray.jpg',
+    collage:[['img/multigem-sautoir.jpg','Calibré rubies alternate with turquoise cabochons along the entire length of the sautoir.'],['img/emerald-craft.jpg','Refinement and a game of asymmetry, worked by hand in the atelier.']],
+    quote:'Lace-like openwork, as light as fabric, as precise as architecture.',
+    product:'img/multigem-sautoir.jpg',caption:'Three pear-shaped emeralds punctuate the drop, adding colour and movement as it is worn.'},
+  rosalba:{name:'ROSALBA',bg:'#9b0f24',hero:'img/ruby-hero.jpg?v=5',cut:'img/cut-ruby.webp?v=5',box:[0.29036, 0.07986, 0.41927, 0.73958],
+    intro:'At the centre of this ring, a dazzling Mozambique ruby.',
+    stat:'Each ruby accent emphasises the volume and unites the ring’s elements together in harmony.',
+    detail:'img/ruby-hero.jpg',
+    collage:[['img/ruby-craft.jpg','The baguette-cut rubies set on each side give a soft curve. The custom cutting required a light touch, adapted to these fragile gemstones.'],['img/ruby-hero.jpg','Old-mine diamonds bloom around the centre stone like petals.']],
+    quote:'A flower of light, held in perfect balance.',
+    product:'img/ruby-hero.jpg',caption:'Platinum, a cushion-cut ruby and a corolla of white diamonds.'},
+  solara:{name:'SOLARA',bg:'#ad8a2c',hero:'img/topaz-hero.jpg',cut:'img/cut-topaz.webp?v=5',box:[0.22135, 0.00116, 0.54232, 0.88542],
+    intro:'Five imperial topazes inspired this necklace of movement and figurative inspiration.',
+    stat:'The design seems to move across a parterre of topazes, garnets, white, yellow and orange diamonds.',
+    detail:'img/topaz-detail.jpg',
+    collage:[['img/topaz-craft-wax.jpg','The figure is first carved in wax before being recreated in gold.'],['img/topaz-detail.jpg','The impression of movement is precisely recreated thanks to the incredible sculpture and jewellery work.']],
+    quote:'The impression of movement is precisely recreated thanks to sculpture and jewellery work.',
+    product:'img/topaz-detail.jpg',caption:'Black enamel stripes give rhythm to the cascade of golden stones.'}
+};
+const ALL_IMG=['sapphire-hero','emerald-product','ruby-hero','topaz-detail','multigem-sautoir','emerald-craft','sapphire-craft','gems3','emerald-tray','topaz-hero','sapphire-detail','ruby-craft'].map(n=>`img/${n}.jpg`);
+const NAV={
+  'High Jewelry':{'Latest collections':['La Symphonie des Pierres','En Équilibre'],'Markers of style':['Architecture and purity','Geometry and contrasts','Flora and fauna','Cultural dialogues'],'The icons':['The iconic feline'],'Living legacy':['Living legacy'],'The rare stones':['Exceptional stones'],'Savoir-faire':['Savoir-faire'],'All creations':['Fauna','Flora','Architecture','Geometry']},
+  'Jewelry':{'All collections':['Eternal','Trio','Nail','Links','Feline','Solitaire'],'Rings':['Eternal','Trio','Nail','Links','Diamonds','Feline'],'Bracelets':['Eternal','Nail','Trio','Feline','Amour','Links'],'Necklaces':['Eternal','Trio','Amour','Nail','Feline','Links'],'Earrings':['Eternal','Trio','Nail','Amour','Links','Feline'],'Engagement rings':['Set for you','Solitaire','Destinée','Eternal','Étincelle','Coloured stones'],'Wedding bands':['1895','Amour','Étincelle','Destinée','Classic','Broderie'],'Advice and services':['Vision & style','Timeless creations','Innovation']},
+  'Watches':{'All watches':['Tank','Round','Square','Skeleton','Diver','Jewelled'],'Women':['Tank','Round','Jewelled'],'Men':['Square','Diver','Skeleton']},
+  'Bags and accessories':{'Collections':['Links','Feline','Double','Graphic','Signet','Evening'],"Women's bags":['Links','Feline','Evening'],"Men's bags":['Double','Graphic'],'Small leather goods':['Wallets','Card holders'],'Accessories':['Belts','Scarves'],'Sunglasses':['Classic','Signature']},
+  'Home & stationery':{'Home':['Textiles','Decorative objects','Games','Baby gifts & toys'],'Pens & stationery':['Pens','Notebooks']},
+  'Fragrances':{'For her':['Florals','Ambers'],'For him':['Woods','Fresh']},
+  'The house':{'The story':['Living heritage','The odyssey'],'Savoir-faire & legacy':['Ateliers','Gemmology'],'Commitments':['Sourcing','Foundation']},
+  'News':{'Stories':['News','Savoir-faire','The house']}
+};
+
+/* ---------------- header / mega menu ---------------- */
+const nav=$('#nav'), sub=$('#sub'), tiles=$('#tiles'), mega=$('#mega'), head=$('#siteHead');
+Object.keys(NAV).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onmouseenter=()=>openNav(k,b);nav.append(b)});
+nav.insertAdjacentHTML('beforeend','<span class="sep"></span><button aria-label="Search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#222" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button>');
+function openNav(k,btn){
+  $$('.sh-nav>button').forEach(x=>x.classList.toggle('on',x===btn));
+  sub.innerHTML='';
+  Object.keys(NAV[k]).forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onmouseenter=()=>showTiles(k,s,b);sub.append(b);if(!i)showTiles(k,s,b)});
+  mega.classList.add('open');
+}
+let seed=0;
+function showTiles(k,s,b){
+  $$('.sub button').forEach(x=>x.classList.toggle('on',x===b));
+  const items=NAV[k][s];
+  tiles.innerHTML=items.map((n,i)=>`<a class="tile" href="#" style="animation-delay:${i*45}ms"><div class="ph"><img src="${ALL_IMG[(seed+i*5)%ALL_IMG.length]}" alt=""></div><span>${n}</span></a>`).join('')+(items.length>5?'<span class="arrow">›</span>':'');
+  seed++;
+  $('#viewall').textContent='View all '+s.toLowerCase();
+}
+let menuOpen=false;
+function setMenu(on){menuOpen=on;head.classList.toggle('show',on);if(!on){mega.classList.remove('open');$$('.sh-nav>button').forEach(x=>x.classList.remove('on'))}}
+$('#menuBtn').onclick=e=>{e.stopPropagation();setMenu(true)};
+head.addEventListener('mouseleave',()=>{if(menuOpen)mega.classList.remove('open')});
+document.addEventListener('click',e=>{if(menuOpen&&!head.contains(e.target))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){menuOpen?setMenu(false):closeStory()}});
+['#homeLogo','#miniLogo'].forEach(s=>$(s).onclick=e=>{e.preventDefault();setMenu(false);closeStory()});
+
+/* ---------------- sound (generated ambient pad) ---------------- */
+let actx,master,soundOn=false;
+function startAudio(){
+  if(actx)return;
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  master=actx.createGain();master.gain.value=0;master.connect(actx.destination);
+  const filt=actx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=900;filt.connect(master);
+  [130.81,196,261.63,329.63,392].forEach((f,i)=>{
+    const o=actx.createOscillator(),g=actx.createGain(),l=actx.createOscillator(),lg=actx.createGain();
+    o.type=i%2?'sine':'triangle';o.frequency.value=f;o.detune.value=(i-2)*4;
+    g.gain.value=.05;l.frequency.value=.05+i*.03;lg.gain.value=.04;
+    l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(filt);o.start();l.start();
+  });
+}
+function setSound(on){
+  soundOn=on;startAudio();actx.resume();
+  master.gain.cancelScheduledValues(actx.currentTime);
+  master.gain.linearRampToValueAtTime(on?.5:0,actx.currentTime+1.2);
+  $('#soundBtn').classList.toggle('off',!on);
+}
+$('#soundBtn').onclick=()=>setSound(!soundOn);
+
+/* ---------------- loader → intro ---------------- */
+const loader=$('#loader'),count=$('#count');
+head.classList.add('show');
+loader.addEventListener('click',()=>setSound(true),{once:true});
+const colors=['#3f6f4a','#2f4c8a','#8b1a33','#4a5560','#a07d22'];
+(function load(){
+  const imgs=['img/gems5.jpg','img/gems3.jpg',...Object.values(STORIES).map(s=>s.hero)];
+  let done=0,shown=0;
+  imgs.forEach(src=>{const i=new Image();i.onload=i.onerror=()=>done++;i.src=src});
+  const tick=()=>{
+    const target=Math.min(100,Math.round(done/imgs.length*100));
+    shown+=Math.max(1,Math.round((target-shown)*.12));shown=Math.min(shown,target);
+    count.textContent=shown;count.style.background=colors[Math.floor(shown/21)%colors.length];
+    if(shown<100)setTimeout(tick,45);else setTimeout(startIntro,400);
+  };tick();
+})();
+function startIntro(){
+  loader.classList.add('done');head.classList.remove('show');
+  const p=$('#presents');
+  setTimeout(()=>{p.style.opacity=0;p.style.filter='blur(12px)';$('#miniLogo').style.cssText='opacity:1;transition:opacity 1s'},1900);
+  setTimeout(()=>{showChapter(1);$('#title').classList.add('on')},2300);
+}
+let chapter=1;
+function showChapter(n){
+  chapter=n;
+  $$('.chap').forEach(c=>c.classList.toggle('on',+c.dataset.ch===n));
+  $$('.pager button').forEach(b=>b.classList.toggle('on',+b.dataset.go===n));
+  $('#chapLabel').textContent='CHAPTER '+(n===1?'I':'II');
+}
+$$('.pager button').forEach(b=>b.onclick=()=>showChapter(+b.dataset.go));
+addEventListener('wheel',e=>{if(!storyOpen&&!menuOpen&&Math.abs(e.deltaY)>30){clearTimeout(window._w);window._w=setTimeout(()=>showChapter(chapter===1?2:1),60)}},{passive:true});
+const disc=$('#discover');
+$$('.gem').forEach(g=>{
+  g.onmouseenter=()=>{disc.textContent='Discover '+STORIES[g.dataset.story].name;disc.classList.add('on')};
+  g.onmouseleave=()=>disc.classList.remove('on');
+  g.onclick=()=>openStory(g.dataset.story);
+});
+
+/* ---------------- story ---------------- */
+const story=$('#story'), mini=$('#mini'), soundBtn=$('#soundBtn');
+let storyOpen=false, cur=null, fog=null;
+const bokeh=()=>'<div class="bokeh">'+Array.from({length:9},()=>{const s=40+Math.random()*160;return `<i style="width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${15+Math.random()*70}%;animation-delay:-${Math.random()*18}s"></i>`}).join('')+'</div>';
+const words=t=>t.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+function storyHTML(k){
+  const s=STORIES[k],[c1,c2]=s.collage,keys=Object.keys(STORIES),next=keys[(keys.indexOf(k)+1)%keys.length];
+  return `
+  <div class="hero" style="background:${s.bg}">
+    <div class="stick">
+      <div class="blurwrap" id="heroWrap" style="position:absolute;inset:0"><img class="bg" id="heroImg" src="${s.hero}" alt=""></div>
+      <canvas id="fog"></canvas>
+      <img class="ghost" id="ghost" src="${s.cut}" alt="">
+      <div class="name" id="heroName"><h2>${s.name}</h2><span class="caps">Scroll to discover</span><span class="down">↓</span></div>
+    </div>
+  </div>
+  <div class="sec grey">${bokeh()}<p class="big c reveal">${words(s.intro)}</p></div>
+  <div class="full" style="background:${s.bg}"><img data-par=".25" src="${s.detail}" alt=""></div>
+  <div class="sec colored" style="background:${s.bg};--bgc:${s.bg};min-height:100vh;display:grid;place-items:center">${bokeh()}<p class="big c reveal">${words(s.stat)}</p></div>
+  <div class="sec colored" style="background:${s.bg};--bgc:${s.bg};padding-top:4vh">
+    <div class="collage">
+      <figure class="fade" data-par=".12" style="left:8%;top:2%;width:30vw;height:36vw"><img src="${c1[0]}" alt=""></figure>
+      <p class="small fade" style="left:52%;top:20%">${c1[1]}</p>
+      <figure class="fade" data-par="-.12" style="right:6%;top:38%;width:30vw;height:30vw"><img src="${c2[0]}" alt=""></figure>
+      <p class="small fade" style="left:8%;top:62%">${c2[1]}</p>
+    </div>
+  </div>
+  <div class="sec colored" style="background:${s.bg};--bgc:${s.bg};min-height:90vh">${bokeh()}<p class="big reveal">${words(s.quote)}</p></div>
+  <div class="sec grey">${bokeh()}
+    <div class="product"><p class="small fade" style="justify-self:end">${s.caption}</p><figure class="fade"><img src="${s.product}" alt=""></figure></div>
+  </div>
+  <div class="end"><div class="cover fade-cover">
+      <img src="img/gems5.jpg" alt="Choose a stone">
+      <button class="gem" style="left:18.5%;top:31%;--c:#1d3fb0" data-story="astralis" aria-label="Sapphire"></button>
+      <button class="gem" style="left:36.5%;top:32%;--c:#d0115a" data-story="rosalba" aria-label="Ruby"></button>
+      <button class="gem" style="left:52%;top:31%;--c:#0c8a4a" data-story="${k==='selva'?'verdana':'selva'}" aria-label="Emerald"></button>
+      <button class="gem" style="left:70%;top:31%;--c:#e5b300" data-story="solara" aria-label="Topaz"></button>
+    </div>
+  </div>`;
+}
+function openStory(k){
+  cur=k;story.innerHTML=storyHTML(k);story.scrollTop=0;
+  story.style.setProperty('--bg',STORIES[k].bg);
+  storyOpen=true;story.classList.add('open');mini.classList.add('story','light');soundBtn.classList.add('light');
+  requestAnimationFrame(()=>setTimeout(()=>$('#heroWrap').classList.add('on'),50));
+  story.querySelectorAll('.end .gem').forEach(g=>g.onclick=()=>openStory(g.dataset.story));
+  initFog();onScroll();
+}
+function closeStory(){
+  if(!storyOpen)return;storyOpen=false;story.classList.remove('open');
+  mini.classList.remove('story','light');soundBtn.classList.remove('light');
+  cancelAnimationFrame(fog&&fog.raf);
+}
+$('#closeBtn').onclick=closeStory;
+
+/* fog: cursor mist + scroll wipe on the hero */
+function initFog(){
+  const cv=$('#fog'),ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio,2);
+  const size=()=>{cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};size();
+  const seeds=Array.from({length:16},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*.8}));
+  const cut=new Image();cut.src=STORIES[cur].cut;
+  fog={cv,ctx,trail:[],seeds,p:0,size,cut};
+  cv.parentElement.onmousemove=e=>{fog.trail.push({x:e.clientX*dpr,y:e.clientY*dpr,r:(50+Math.random()*60)*dpr,life:1})};
+  const draw=()=>{
+    const {ctx,cv}=fog,W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+    // blobs form a soft mask; the grey stage (grey + cut-out jewel) is then painted through it
+    const blob=(x,y,r,a)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.55,`rgba(255,255,255,${a*.9})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
+    fog.trail=fog.trail.filter(b=>(b.life-=.008)>0);
+    fog.trail.forEach(b=>{b.r+=.6*dpr;blob(b.x,b.y,b.r,Math.min(1,b.life*1.4)*.95)});
+    if(fog.p>0)fog.seeds.forEach(s=>blob(s.x*W,s.y*H,s.r*Math.max(W,H)*fog.p*1.3,Math.min(1,fog.p*1.6)));
+    if(fog.p>.6){ctx.fillStyle=`rgba(255,255,255,${Math.min(1,(fog.p-.6)/.3)})`;ctx.fillRect(0,0,W,H)}
+    ctx.globalCompositeOperation='source-in';
+    ctx.fillStyle='#e3e3e1';ctx.fillRect(0,0,W,H);
+    const gh=$('#ghost'),hi=$('#heroImg');
+    if(gh&&hi&&hi.naturalWidth&&fog.cut.complete&&fog.cut.naturalWidth){
+      // A: where the jewel sits inside the cover-fitted opening photo; G: its place on the grey stage
+      const R=hi.getBoundingClientRect(),sc=Math.max(R.width/hi.naturalWidth,R.height/hi.naturalHeight);
+      const dw=hi.naturalWidth*sc,dh=hi.naturalHeight*sc,x0=R.left+(R.width-dw)/2,y0=R.top+(R.height-dh)/2,b=STORIES[cur].box;
+      const A=[x0+b[0]*dw,y0+b[1]*dh,b[2]*dw,b[3]*dh],g=gh.getBoundingClientRect(),G=[g.left,g.top,g.width,g.height];
+      const t0=Math.min(1,Math.max(0,(fog.p-.15)/.75)),t=t0*t0*(3-2*t0);
+      const r=A.map((v,i)=>(v+(G[i]-v)*t)*dpr);
+      ctx.globalCompositeOperation='source-atop'; // paint the jewel only inside the mist, keep the grey around it
+      ctx.shadowColor='rgba(0,0,0,.13)';ctx.shadowBlur=20*dpr;ctx.shadowOffsetY=12*dpr*t;
+      ctx.drawImage(fog.cut,...r);
+      ctx.shadowColor='transparent';
+    }
+    ctx.globalCompositeOperation='source-over';
+    fog.raf=requestAnimationFrame(draw);
+  };draw();
+}
+addEventListener('resize',()=>fog&&fog.size());
+
+/* scroll-linked effects */
+function onScroll(){
+  if(!storyOpen)return;
+  const H=vh(),st=story.scrollTop;
+  const p=Math.min(1,Math.max(0,st/(H*1.05)));
+  if(fog)fog.p=p;
+  const img=$('#heroImg');if(img)img.style.transform=`scale(${1+p*.12})`;
+  const hw=$('#heroWrap');if(hw)hw.style.visibility=p>=.95?'hidden':'visible';
+  const nm=$('#heroName');if(nm){nm.style.color=p>.4?'#1b1b1b':'#fff';nm.querySelector('.caps').style.opacity=nm.querySelector('.down').style.opacity=1-p*2}
+  const light=p<.55;
+  // header colour follows section under it
+  let dark=false;story.querySelectorAll('.sec,.full,.end').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<60&&r.bottom>60)dark=s.classList.contains('grey')||s.classList.contains('end')});
+  const onLight=p>=.55&&(dark||st<H*2.1);
+  mini.classList.toggle('light',!onLight);soundBtn.classList.toggle('light',!onLight);
+  story.querySelectorAll('.reveal').forEach(el=>{
+    const r=el.getBoundingClientRect(),ws=el.querySelectorAll('.w');
+    const q=(H*.95-r.top)/(H*.45)*ws.length;
+    ws.forEach((w,i)=>w.classList.toggle('v',i<q));
+  });
+  story.querySelectorAll('[data-par]').forEach(el=>{
+    const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top+r.height/2-H/2)*-el.dataset.par}px)`;
+  });
+  story.querySelectorAll('.fade:not(.v),.collage figure:not(.v),.fade-cover:not(.v)').forEach(el=>{if(el.getBoundingClientRect().top<H*.85)el.classList.add('v')});
+}
+story.addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+</script>
+</body>
+</html>
